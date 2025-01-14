@@ -1,0 +1,14 @@
+It is very hard to satisfy [luigi-pnlpipe](https://github.com/pnlbwh/luigi-pnlpipe), [pnlNipype](https://github.com/pnlbwh/pnlNipype), and [whitematteranalysis](https://github.com/SlicerDMRI/whitematteranalysis) requirements in one Python environment. Hence, we recommend installing whitematteranalysis in a separate environment so that it can find its suitable `numpy` and `vtk` versions. The [wmql.py](https://github.com/pnlbwh/pnlNipype/blob/master/scripts/wmql.py) script uses [activateTensors.py](https://github.com/pnlbwh/pnlNipype/blob/master/scripts/activateTensors.py) that requires whitematteranalysis environment. To facilitate that, we recommend creating `_activateTensors.py` and saving it in a shared `bin/` directory:
+
+```bash
+cd /path/to/shared/bin/
+
+echo -e """
+#!/bin/bash
+
+PREFIX=${NEW_SOFT_DIR}/miniconda3/envs/wma/
+${PREFIX}/bin/python ${NEW_SOFT_DIR}/pnlNipype/scripts/activateTensors.py $@
+""" > _activateTensors.py
+
+export PATH=`pwd`:$PATH
+```
